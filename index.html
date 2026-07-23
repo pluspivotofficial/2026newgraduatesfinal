@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最終選考プレゼン 2026.07.24 | PlusPivot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16332C;
+  --ink-2:#33544B;
+  --coral:#EE9EA0;
+  --coral-deep:#CE6E72;
+  --blush:#FBE2E1;
+  --paper:#FFFCFB;
+  --line:#E7DFDC;
+  --mute:#93A29C;
+
+  --display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+  --mono:"DM Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:radial-gradient(120% 120% at 50% 0%,#1E4238 0%,#12281F 100%);
+  font-family:var(--body);
+  color:var(--ink);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- stage ---------- */
+#viewport{
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+}
+#stage{
+  flex:0 0 auto;              /* ← 縮小させない（表示崩れ防止の要） */
+  width:1280px; height:720px;
+  min-width:1280px; min-height:720px;
+  position:relative;
+  background:var(--paper);
+  overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.45);
+  transform-origin:center center;
+}
+
+/* ---------- slides ---------- */
+.slide{
+  position:absolute; inset:0;
+  padding:60px 84px 64px 132px;
+  display:flex; flex-direction:column;
+  overflow:hidden;
+  opacity:0; visibility:hidden;
+  transform:translateY(14px);
+  transition:opacity .45s ease, transform .45s cubic-bezier(.2,.7,.3,1), visibility .45s;
+}
+.slide.is-active{opacity:1; visibility:visible; transform:none}
+
+/* left session rail */
+.rail{
+  position:absolute; left:0; top:0; bottom:0; width:72px;
+  border-right:1px solid var(--line);
+  background:linear-gradient(180deg,#fff 0%,#FFF7F6 100%);
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:space-between; padding:26px 0 22px;
+  z-index:5;
+}
+.rail .rail-mark{width:14px;height:14px;border-radius:50%;background:var(--coral);flex:none}
+.rail .rail-text{
+  font-family:var(--mono); font-size:11px; letter-spacing:.28em;
+  color:var(--mute); writing-mode:vertical-rl; text-orientation:mixed;
+  white-space:nowrap;
+}
+.rail .rail-dots{display:flex;flex-direction:column;gap:9px;align-items:center;flex:none}
+.rail .rail-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:.3s;cursor:pointer}
+.rail .rail-dots i.on{background:var(--ink);transform:scale(1.5)}
+
+/* headings */
+.eyebrow{
+  font-family:var(--mono); font-size:13px; letter-spacing:.32em;
+  color:var(--coral-deep); margin-bottom:12px; white-space:nowrap;
+}
+h2{
+  font-family:var(--display); font-weight:800; font-size:50px;
+  letter-spacing:.02em; line-height:1.15; white-space:nowrap;
+}
+.hr{height:1px;background:var(--line);margin-top:24px;flex:none}
+
+/* ---------- 01 title ---------- */
+#s1{padding:0; justify-content:center; align-items:center; text-align:center}
+#s1 .bars{position:absolute; top:36px; left:132px; right:84px}
+#s1 .bars span{display:block;height:6px;background:var(--coral);border-radius:3px}
+#s1 .bars span+span{margin-top:5px;height:3px;opacity:.75}
+#s1 .kicker{
+  font-family:var(--mono); font-size:12px; letter-spacing:.42em;
+  color:var(--coral-deep); margin-bottom:26px; white-space:nowrap;
+}
+#s1 .title{
+  font-family:var(--display); font-weight:800; font-size:88px;
+  letter-spacing:.06em; line-height:1.1; white-space:nowrap;
+}
+#s1 .date{
+  font-family:var(--mono); font-weight:400; font-size:29px;
+  letter-spacing:.16em; color:var(--ink-2); margin-top:24px; white-space:nowrap;
+}
+#s1 .band{
+  position:absolute; left:0; right:0; bottom:0; height:120px;
+  background:var(--coral); display:flex; align-items:center; justify-content:center;
+}
+.logo{display:flex;align-items:center;gap:14px}
+.logo svg{width:42px;height:42px;flex:none}
+.logo .wordmark{
+  font-family:var(--body); font-weight:900; font-size:38px;
+  color:#fff; letter-spacing:.01em; white-space:nowrap;
+}
+
+/* ---------- 02 schedule ---------- */
+.sched{margin-top:28px;position:relative;flex:1 1 auto;min-height:0}
+.sched::before{
+  content:""; position:absolute; left:139px; top:14px; bottom:30px;
+  width:2px; background:var(--line);
+}
+.row{
+  display:grid; grid-template-columns:132px 30px 1fr 90px;
+  align-items:center; gap:0 22px; padding:14px 0;
+}
+.row .time{
+  font-family:var(--mono); font-size:33px; font-weight:400; line-height:1.2;
+  letter-spacing:.02em; text-align:right; color:var(--ink); white-space:nowrap;
+}
+.row .time small{font-size:16px;color:var(--mute);margin-left:3px}
+.row .node{display:flex;justify-content:center}
+.row .node b{
+  width:15px;height:15px;border-radius:50%;
+  background:var(--coral); border:3px solid var(--paper);
+  box-shadow:0 0 0 2px var(--coral);
+}
+.row .label{font-size:28px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.row .label em{font-style:normal;color:var(--coral-deep);font-family:var(--mono);font-size:18px;margin-right:12px}
+.row .dur{
+  font-family:var(--mono); font-size:13px; color:var(--mute); text-align:center;
+  border:1px solid var(--line); border-radius:999px; padding:4px 0; white-space:nowrap;
+}
+.row.break{opacity:.62}
+.row.break .node b{background:#fff;box-shadow:0 0 0 2px var(--line)}
+.row.break .label{font-weight:500;font-size:24px;color:var(--ink-2)}
+.row.interview .node b{background:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+
+/* ---------- 03 candidates ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:30px;flex:1 1 auto;min-height:0}
+.card{
+  border:1px solid var(--line); border-top:5px solid var(--coral);
+  background:#fff; padding:32px 32px 28px; position:relative;
+  display:flex; flex-direction:column; min-width:0;
+}
+.card .idx{
+  position:absolute; top:-5px; right:24px;
+  font-family:var(--mono); font-size:13px; letter-spacing:.2em;
+  color:#fff; background:var(--coral); padding:5px 12px 4px;
+}
+.card .kana{font-family:var(--mono);font-size:14px;letter-spacing:.22em;color:var(--mute);white-space:nowrap}
+.card .name{
+  font-family:var(--display); font-weight:800; font-size:44px;
+  letter-spacing:.06em; margin:8px 0 20px; white-space:nowrap;
+}
+.card .meta{display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
+.card .meta div{display:flex;align-items:baseline;gap:14px;font-size:18px;line-height:1.4}
+.card .meta span{
+  font-family:var(--mono); font-size:11px; letter-spacing:.16em; color:var(--mute);
+  width:74px; flex:none; white-space:nowrap;
+}
+.card .topic{margin-top:auto;background:var(--blush);padding:18px 20px}
+.card .topic span{
+  display:block; font-family:var(--mono); font-size:11px;
+  letter-spacing:.2em; color:var(--coral-deep); margin-bottom:8px; white-space:nowrap;
+}
+.card .topic p{font-size:23px;font-weight:700;letter-spacing:.03em;line-height:1.35}
+
+/* ---------- 04 rules ---------- */
+.cols{display:grid;grid-template-columns:330px 1fr;gap:48px;margin-top:26px;flex:1 1 auto;min-height:0}
+.cols>div{min-width:0}
+.blockhead{
+  font-family:var(--mono); font-size:12px; letter-spacing:.2em;
+  color:var(--coral-deep); padding-bottom:10px; border-bottom:2px solid var(--coral);
+  margin-bottom:20px; white-space:nowrap;
+}
+.rulelist{display:flex;flex-direction:column;gap:18px}
+.rulelist li{list-style:none;font-size:20px;line-height:1.55;font-weight:500}
+.rulelist b{font-family:var(--mono);font-size:28px;font-weight:500;color:var(--ink)}
+.rulelist .unit{font-size:15px;color:var(--mute)}
+.criteria{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.criteria li{list-style:none;border-left:3px solid var(--blush);padding:2px 0 2px 16px;min-width:0}
+.criteria .ct{font-size:20px;font-weight:700;letter-spacing:.03em;margin-bottom:6px;white-space:nowrap}
+.criteria .cd{font-size:14px;line-height:1.6;color:var(--ink-2)}
+.note{
+  margin-top:24px; background:var(--ink); color:#fff;
+  padding:16px 24px; display:flex; align-items:center; gap:18px;
+}
+.note span{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--coral);flex:none}
+.note p{font-size:18px;font-weight:700;letter-spacing:.05em}
+.note p u{text-decoration:none;color:var(--coral)}
+
+/* ---------- 05 start ---------- */
+#s5{background:var(--coral);justify-content:center;align-items:center;text-align:center;padding:0}
+#s5 .rail{background:rgba(255,255,255,.14);border-right-color:rgba(255,255,255,.3)}
+#s5 .rail .rail-text{color:rgba(255,255,255,.85)}
+#s5 .rail .rail-mark{background:#fff}
+#s5 .rail .rail-dots i{background:rgba(255,255,255,.4)}
+#s5 .rail .rail-dots i.on{background:#fff}
+#s5 .sub{
+  font-family:var(--mono); font-size:15px; letter-spacing:.4em;
+  color:rgba(255,255,255,.9); margin-bottom:28px; white-space:nowrap;
+}
+#s5 .big{
+  font-family:var(--display); font-weight:800; font-size:92px;
+  color:#fff; letter-spacing:.1em; line-height:1.15; white-space:nowrap;
+}
+#s5 .line{width:64px;height:4px;background:#fff;margin-top:36px;border-radius:2px}
+
+/* ---------- chrome（ステージ外に配置＝スライドと重ならない） ---------- */
+#bar{
+  position:fixed; left:0; bottom:0; height:3px;
+  background:var(--coral); width:0; transition:width .45s ease; z-index:30;
+}
+#nav{
+  position:fixed; right:26px; bottom:20px; z-index:30;
+  display:flex; align-items:center; gap:12px;
+}
+#nav button{
+  width:34px;height:34px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);color:#fff;border-radius:50%;cursor:pointer;
+  font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.2s;
+}
+#nav button:hover{background:#fff;color:var(--ink);border-color:#fff}
+#nav button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+#counter{font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:rgba(255,255,255,.7)}
+#hint{
+  position:fixed;left:24px;bottom:20px;z-index:30;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:rgba(255,255,255,.45);transition:opacity .6s;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .slide{transition:opacity .01s}
+  #bar{transition:none}
+}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  body{background:#fff;overflow:visible}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;box-shadow:none}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;page-break-after:always;height:720px}
+  #nav,#hint,#bar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="viewport">
+<div id="stage">
+
+  <!-- 01 -->
+  <section class="slide is-active" id="s1">
+    <div class="bars"><span></span><span></span></div>
+    <div class="kicker">PLUS PIVOT / FINAL SELECTION</div>
+    <h1 class="title">最終選考プレゼン</h1>
+    <div class="date">2026.07.24</div>
+    <div class="band">
+      <div class="logo">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 5c-8 0-14 6-14 13.5C10 27 17 33 24 39c7-6 14-12 14-20.5C38 11 32 5 24 5z" fill="#fff"/>
+          <circle cx="24" cy="18" r="7.5" fill="#EE9EA0"/>
+          <path d="M24 13.5v9M19.5 18h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="14" y="41" width="20" height="3" rx="1.5" fill="#fff"/>
+        </svg>
+        <div class="wordmark">PlusPivot</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="slide" id="s2">
+    <div class="eyebrow">01 — TIME SCHEDULE</div>
+    <h2>タイムスケジュール</h2>
+    <div class="hr"></div>
+    <div class="sched">
+      <div class="row">
+        <div class="time">16:10<small>〜</small></div>
+        <div class="node"><b></b></div>
+        <div class="label"><em>PRESENTATION</em>田嶋さん プレゼン</div>
+        <div class="dur">20 min</div>
+      </div>
+      <div class="row">
+        <div class="time">16:30<small>〜</small></div>
+        <div class="node"><b></b></div>
+        <div class="label"><em>PRESENTATION</em>柿沼さん プレゼン</div>
+        <div class="dur">20 min</div>
+      </div>
+      <div class="row break">
+        <div class="time">16:50<small>〜</small></div>
+        <div class="node"><b></b></div>
+        <div class="label">休憩</div>
+        <div class="dur">10 min</div>
+      </div>
+      <div class="row interview">
+        <div class="time">17:00<small>〜</small></div>
+        <div class="node"><b></b></div>
+        <div class="label"><em>INTERVIEW</em>田嶋さん 最終面接</div>
+        <div class="dur">30 min</div>
+      </div>
+      <div class="row interview">
+        <div class="time">17:30<small>〜</small></div>
+        <div class="node"><b></b></div>
+        <div class="label"><em>INTERVIEW</em>柿沼さん 最終面接</div>
+        <div class="dur">30 min</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="slide" id="s3">
+    <div class="eyebrow">02 — CANDIDATES</div>
+    <h2>参加者紹介・プレゼン内容</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="idx">01</div>
+        <div class="kana">タジマ ヤマト</div>
+        <div class="name">田嶋 大和</div>
+        <div class="meta">
+          <div><span>UNIVERSITY</span>高千穂大学 商学部</div>
+          <div><span>FROM</span>宮崎県</div>
+        </div>
+        <div class="topic">
+          <span>PRESENTATION THEME</span>
+          <p>新規事業について</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="idx">02</div>
+        <div class="kana">カキヌマ ハルキ</div>
+        <div class="name">柿沼 春来</div>
+        <div class="meta">
+          <div><span>UNIVERSITY</span>亜細亜大学 法学部</div>
+          <div><span>FROM</span>埼玉県</div>
+        </div>
+        <div class="topic">
+          <span>PRESENTATION THEME</span>
+          <p>海外挑戦したい理由について</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="slide" id="s4">
+    <div class="eyebrow">03 — RULES &amp; SCORING</div>
+    <h2>プレゼンルール・採点について</h2>
+    <div class="cols">
+      <div>
+        <div class="blockhead">プレゼンルール</div>
+        <ul class="rulelist">
+          <li>持ち時間 <b>10</b>分 <span class="unit">／ 1人</span></li>
+          <li>プレゼン後、<b>10</b>分間の<br>質疑応答・フィードバック</li>
+        </ul>
+      </div>
+      <div>
+        <div class="blockhead">採点基準 — お手元の評価シートで4項目を評価</div>
+        <ul class="criteria">
+          <li>
+            <div class="ct">論理的思考・構成力</div>
+            <div class="cd">話の筋道が通っており、説得力があるか。</div>
+          </li>
+          <li>
+            <div class="ct">表現力・伝達スキル</div>
+            <div class="cd">聞き手を意識し、情報を適切に届けられているか。</div>
+          </li>
+          <li>
+            <div class="ct">思考力・独創性</div>
+            <div class="cd">表面的な情報にとらわれず、深く考えて独自の視点を出せているか。</div>
+          </li>
+          <li>
+            <div class="ct">熱量・適性</div>
+            <div class="cd">取り組みへの熱意や、自社の求める人物像・理念と合致しているか。</div>
+          </li>
+        </ul>
+        <div class="note">
+          <span>PLEASE NOTE</span>
+          <p>減点法ではなく、<u>加点法</u>にて審査をお願いいたします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="slide" id="s5">
+    <div class="sub">LET'S BEGIN</div>
+    <div class="big">プレゼンスタート！</div>
+    <div class="line"></div>
+  </section>
+
+  <div class="rail">
+    <div class="rail-mark"></div>
+    <div class="rail-text">最終選考プレゼン</div>
+    <div class="rail-dots" id="dots"></div>
+  </div>
+
+</div>
+</div>
+
+<div id="bar"></div>
+<div id="nav">
+  <button id="prev" aria-label="前のスライド">←</button>
+  <span id="counter">01 / 05</span>
+  <button id="next" aria-label="次のスライド">→</button>
+</div>
+<div id="hint">← → / SPACE でスライド送り</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dotsWrap = document.getElementById('dots');
+  var bar = document.getElementById('bar');
+  var counter = document.getElementById('counter');
+  var hint = document.getElementById('hint');
+  var i = 0;
+
+  slides.forEach(function(_, n){
+    var d = document.createElement('i');
+    d.addEventListener('click', function(e){ e.stopPropagation(); go(n); });
+    dotsWrap.appendChild(d);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function pad(n){ return (n<10?'0':'')+n; }
+
+  function go(n){
+    i = Math.max(0, Math.min(slides.length-1, n));
+    slides.forEach(function(s,k){ s.classList.toggle('is-active', k===i); });
+    dots.forEach(function(d,k){ d.classList.toggle('on', k===i); });
+    bar.style.width = ((i+1)/slides.length*100) + '%';
+    counter.textContent = pad(i+1) + ' / ' + pad(slides.length);
+  }
+
+  function fit(){
+    var w = window.innerWidth, h = window.innerHeight;
+    var s = Math.min((w-40)/1280, (h-72)/720);
+    if(!isFinite(s) || s <= 0) s = 0.2;
+    stage.style.transform = 'scale(' + s + ')';
+  }
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fit); }
+
+  document.addEventListener('keydown', function(e){
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].indexOf(e.key)>-1){ e.preventDefault(); go(i+1); }
+    if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(e.key)>-1){ e.preventDefault(); go(i-1); }
+    if(e.key==='Home'){ e.preventDefault(); go(0); }
+    if(e.key==='End'){ e.preventDefault(); go(slides.length-1); }
+    hideHint();
+  });
+  document.getElementById('next').addEventListener('click', function(e){ e.stopPropagation(); go(i+1); });
+  document.getElementById('prev').addEventListener('click', function(e){ e.stopPropagation(); go(i-1); });
+  document.getElementById('viewport').addEventListener('click', function(){ go(i+1); hideHint(); });
+
+  var x0=null;
+  stage.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(x0===null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx)>50) go(dx<0 ? i+1 : i-1);
+    x0=null;
+  });
+
+  var hid=false;
+  function hideHint(){ if(!hid){ hid=true; hint.style.opacity='0'; } }
+  setTimeout(hideHint, 6000);
+
+  fit(); go(0);
+})();
+</script>
+</body>
+</html>
